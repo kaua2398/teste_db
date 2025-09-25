@@ -87,7 +87,10 @@ function App() {
           'Content-Type': 'application/json',
           'Accept': 'application/json',
         },
-        body: JSON.stringify(formData)
+        body: JSON.stringify({
+          ...formData,
+          application: formData.application // garante que o campo application está incluso
+        })
       });
 
       if (response.ok || response.status === 200) {
